@@ -1,0 +1,767 @@
+<!doctype html>
+<html>
+<head>
+<meta charset='UTF-8'><meta name='viewport' content='width=device-width initial-scale=1'>
+
+<link href='https://fonts.loli.net/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext' rel='stylesheet' type='text/css' /><style type='text/css'>html {overflow-x: initial !important;}:root { --bg-color:#ffffff; --text-color:#333333; --select-text-bg-color:#B5D6FC; --select-text-font-color:auto; --monospace:"Lucida Console",Consolas,"Courier",monospace; --title-bar-height:20px; }
+.mac-os-11 { --title-bar-height:28px; }
+html { font-size: 14px; background-color: var(--bg-color); color: var(--text-color); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+body { margin: 0px; padding: 0px; height: auto; inset: 0px; font-size: 1rem; line-height: 1.42857; overflow-x: hidden; background: inherit; tab-size: 4; }
+iframe { margin: auto; }
+a.url { word-break: break-all; }
+a:active, a:hover { outline: 0px; }
+.in-text-selection, ::selection { text-shadow: none; background: var(--select-text-bg-color); color: var(--select-text-font-color); }
+#write { margin: 0px auto; height: auto; width: inherit; word-break: normal; overflow-wrap: break-word; position: relative; white-space: normal; overflow-x: visible; padding-top: 36px; }
+#write.first-line-indent p { text-indent: 2em; }
+#write.first-line-indent li p, #write.first-line-indent p * { text-indent: 0px; }
+#write.first-line-indent li { margin-left: 2em; }
+.for-image #write { padding-left: 8px; padding-right: 8px; }
+body.typora-export { padding-left: 30px; padding-right: 30px; }
+.typora-export .footnote-line, .typora-export li, .typora-export p { white-space: pre-wrap; }
+.typora-export .task-list-item input { pointer-events: none; }
+@media screen and (max-width: 500px) {
+  body.typora-export { padding-left: 0px; padding-right: 0px; }
+  #write { padding-left: 20px; padding-right: 20px; }
+}
+#write li > figure:last-child { margin-bottom: 0.5rem; }
+#write ol, #write ul { position: relative; }
+img { max-width: 100%; vertical-align: middle; image-orientation: from-image; }
+button, input, select, textarea { color: inherit; font: inherit; }
+input[type="checkbox"], input[type="radio"] { line-height: normal; padding: 0px; }
+*, ::after, ::before { box-sizing: border-box; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p, #write pre { width: inherit; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6, #write p { position: relative; }
+p { line-height: inherit; }
+h1, h2, h3, h4, h5, h6 { break-after: avoid-page; break-inside: avoid; orphans: 4; }
+p { orphans: 4; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.6rem; }
+h4 { font-size: 1.4rem; }
+h5 { font-size: 1.2rem; }
+h6 { font-size: 1rem; }
+.md-math-block, .md-rawblock, h1, h2, h3, h4, h5, h6, p { margin-top: 1rem; margin-bottom: 1rem; }
+.hidden { display: none; }
+.md-blockmeta { color: rgb(204, 204, 204); font-weight: 700; font-style: italic; }
+a { cursor: pointer; }
+sup.md-footnote { padding: 2px 4px; background-color: rgba(238, 238, 238, 0.7); color: rgb(85, 85, 85); border-radius: 4px; cursor: pointer; }
+sup.md-footnote a, sup.md-footnote a:hover { color: inherit; text-transform: inherit; text-decoration: inherit; }
+#write input[type="checkbox"] { cursor: pointer; width: inherit; height: inherit; }
+figure { overflow-x: auto; margin: 1.2em 0px; max-width: calc(100% + 16px); padding: 0px; }
+figure > table { margin: 0px; }
+thead, tr { break-inside: avoid; break-after: auto; }
+thead { display: table-header-group; }
+table { border-collapse: collapse; border-spacing: 0px; width: 100%; overflow: auto; break-inside: auto; text-align: left; }
+table.md-table td { min-width: 32px; }
+.CodeMirror-gutters { border-right: 0px; background-color: inherit; }
+.CodeMirror-linenumber { user-select: none; }
+.CodeMirror { text-align: left; }
+.CodeMirror-placeholder { opacity: 0.3; }
+.CodeMirror pre { padding: 0px 4px; }
+.CodeMirror-lines { padding: 0px; }
+div.hr:focus { cursor: none; }
+#write pre { white-space: pre-wrap; }
+#write.fences-no-line-wrapping pre { white-space: pre; }
+#write pre.ty-contain-cm { white-space: normal; }
+.CodeMirror-gutters { margin-right: 4px; }
+.md-fences { font-size: 0.9rem; display: block; break-inside: avoid; text-align: left; overflow: visible; white-space: pre; background: inherit; position: relative !important; }
+.md-fences-adv-panel { width: 100%; margin-top: 10px; text-align: center; padding-top: 0px; padding-bottom: 8px; overflow-x: auto; }
+#write .md-fences.mock-cm { white-space: pre-wrap; }
+.md-fences.md-fences-with-lineno { padding-left: 0px; }
+#write.fences-no-line-wrapping .md-fences.mock-cm { white-space: pre; overflow-x: auto; }
+.md-fences.mock-cm.md-fences-with-lineno { padding-left: 8px; }
+.CodeMirror-line, twitterwidget { break-inside: avoid; }
+svg { break-inside: avoid; }
+.footnotes { opacity: 0.8; font-size: 0.9rem; margin-top: 1em; margin-bottom: 1em; }
+.footnotes + .footnotes { margin-top: 0px; }
+.md-reset { margin: 0px; padding: 0px; border: 0px; outline: 0px; vertical-align: top; background: 0px 0px; text-decoration: none; text-shadow: none; float: none; position: static; width: auto; height: auto; white-space: nowrap; cursor: inherit; -webkit-tap-highlight-color: transparent; line-height: normal; font-weight: 400; text-align: left; box-sizing: content-box; direction: ltr; }
+li div { padding-top: 0px; }
+blockquote { margin: 1rem 0px; }
+li .mathjax-block, li p { margin: 0.5rem 0px; }
+li blockquote { margin: 1rem 0px; }
+li { margin: 0px; position: relative; }
+blockquote > :last-child { margin-bottom: 0px; }
+blockquote > :first-child, li > :first-child { margin-top: 0px; }
+.footnotes-area { color: rgb(136, 136, 136); margin-top: 0.714rem; padding-bottom: 0.143rem; white-space: normal; }
+#write .footnote-line { white-space: pre-wrap; }
+@media print {
+  body, html { border: 1px solid transparent; height: 99%; break-after: avoid; break-before: avoid; font-variant-ligatures: no-common-ligatures; }
+  #write { margin-top: 0px; padding-top: 0px; border-color: transparent !important; padding-bottom: 0px !important; }
+  .typora-export * { -webkit-print-color-adjust: exact; }
+  .typora-export #write { break-after: avoid; }
+  .typora-export #write::after { height: 0px; }
+  .is-mac table { break-inside: avoid; }
+  .typora-export-show-outline .typora-export-sidebar { display: none; }
+}
+.footnote-line { margin-top: 0.714em; font-size: 0.7em; }
+a img, img a { cursor: pointer; }
+pre.md-meta-block { font-size: 0.8rem; min-height: 0.8rem; white-space: pre-wrap; background: rgb(204, 204, 204); display: block; overflow-x: hidden; }
+p > .md-image:only-child:not(.md-img-error) img, p > img:only-child { display: block; margin: auto; }
+#write.first-line-indent p > .md-image:only-child:not(.md-img-error) img { left: -2em; position: relative; }
+p > .md-image:only-child { display: inline-block; width: 100%; }
+#write .MathJax_Display { margin: 0.8em 0px 0px; }
+.md-math-block { width: 100%; }
+.md-math-block:not(:empty)::after { display: none; }
+.MathJax_ref { fill: currentcolor; }
+[contenteditable="true"]:active, [contenteditable="true"]:focus, [contenteditable="false"]:active, [contenteditable="false"]:focus { outline: 0px; box-shadow: none; }
+.md-task-list-item { position: relative; list-style-type: none; }
+.task-list-item.md-task-list-item { padding-left: 0px; }
+.md-task-list-item > input { position: absolute; top: 0px; left: 0px; margin-left: -1.2em; margin-top: calc(1em - 10px); border: none; }
+.math { font-size: 1rem; }
+.md-toc { min-height: 3.58rem; position: relative; font-size: 0.9rem; border-radius: 10px; }
+.md-toc-content { position: relative; margin-left: 0px; }
+.md-toc-content::after, .md-toc::after { display: none; }
+.md-toc-item { display: block; color: rgb(65, 131, 196); }
+.md-toc-item a { text-decoration: none; }
+.md-toc-inner:hover { text-decoration: underline; }
+.md-toc-inner { display: inline-block; cursor: pointer; }
+.md-toc-h1 .md-toc-inner { margin-left: 0px; font-weight: 700; }
+.md-toc-h2 .md-toc-inner { margin-left: 2em; }
+.md-toc-h3 .md-toc-inner { margin-left: 4em; }
+.md-toc-h4 .md-toc-inner { margin-left: 6em; }
+.md-toc-h5 .md-toc-inner { margin-left: 8em; }
+.md-toc-h6 .md-toc-inner { margin-left: 10em; }
+@media screen and (max-width: 48em) {
+  .md-toc-h3 .md-toc-inner { margin-left: 3.5em; }
+  .md-toc-h4 .md-toc-inner { margin-left: 5em; }
+  .md-toc-h5 .md-toc-inner { margin-left: 6.5em; }
+  .md-toc-h6 .md-toc-inner { margin-left: 8em; }
+}
+a.md-toc-inner { font-size: inherit; font-style: inherit; font-weight: inherit; line-height: inherit; }
+.footnote-line a:not(.reversefootnote) { color: inherit; }
+.reversefootnote { font-family: ui-monospace, sans-serif; }
+.md-attr { display: none; }
+.md-fn-count::after { content: "."; }
+code, pre, samp, tt { font-family: var(--monospace); }
+kbd { margin: 0px 0.1em; padding: 0.1em 0.6em; font-size: 0.8em; color: rgb(36, 39, 41); background: rgb(255, 255, 255); border: 1px solid rgb(173, 179, 185); border-radius: 3px; box-shadow: rgba(12, 13, 14, 0.2) 0px 1px 0px, rgb(255, 255, 255) 0px 0px 0px 2px inset; white-space: nowrap; vertical-align: middle; }
+.md-comment { color: rgb(162, 127, 3); opacity: 0.6; font-family: var(--monospace); }
+code { text-align: left; vertical-align: initial; }
+a.md-print-anchor { white-space: pre !important; border-width: initial !important; border-style: none !important; border-color: initial !important; display: inline-block !important; position: absolute !important; width: 1px !important; right: 0px !important; outline: 0px !important; background: 0px 0px !important; text-decoration: initial !important; text-shadow: initial !important; }
+.os-windows.monocolor-emoji .md-emoji { font-family: "Segoe UI Symbol", sans-serif; }
+.md-diagram-panel > svg { max-width: 100%; }
+[lang="flow"] svg, [lang="mermaid"] svg { max-width: 100%; height: auto; }
+[lang="mermaid"] .node text { font-size: 1rem; }
+table tr th { border-bottom: 0px; }
+video { max-width: 100%; display: block; margin: 0px auto; }
+iframe { max-width: 100%; width: 100%; border: none; }
+.highlight td, .highlight tr { border: 0px; }
+mark { background: rgb(255, 255, 0); color: rgb(0, 0, 0); }
+.md-html-inline .md-plain, .md-html-inline strong, mark .md-inline-math, mark strong { color: inherit; }
+.md-expand mark .md-meta { opacity: 0.3 !important; }
+mark .md-meta { color: rgb(0, 0, 0); }
+@media print {
+  .typora-export h1, .typora-export h2, .typora-export h3, .typora-export h4, .typora-export h5, .typora-export h6 { break-inside: avoid; }
+}
+.md-diagram-panel .messageText { stroke: none !important; }
+.md-diagram-panel .start-state { fill: var(--node-fill); }
+.md-diagram-panel .edgeLabel rect { opacity: 1 !important; }
+.md-fences.md-fences-math { font-size: 1em; }
+.md-fences-advanced:not(.md-focus) { padding: 0px; white-space: nowrap; border: 0px; }
+.md-fences-advanced:not(.md-focus) { background: inherit; }
+.typora-export-show-outline .typora-export-content { max-width: 1440px; margin: auto; display: flex; flex-direction: row; }
+.typora-export-sidebar { width: 300px; font-size: 0.8rem; margin-top: 80px; margin-right: 18px; }
+.typora-export-show-outline #write { --webkit-flex:2; flex: 2 1 0%; }
+.typora-export-sidebar .outline-content { position: fixed; top: 0px; max-height: 100%; overflow: hidden auto; padding-bottom: 30px; padding-top: 60px; width: 300px; }
+@media screen and (max-width: 1024px) {
+  .typora-export-sidebar, .typora-export-sidebar .outline-content { width: 240px; }
+}
+@media screen and (max-width: 800px) {
+  .typora-export-sidebar { display: none; }
+}
+.outline-content li, .outline-content ul { margin-left: 0px; margin-right: 0px; padding-left: 0px; padding-right: 0px; list-style: none; }
+.outline-content ul { margin-top: 0px; margin-bottom: 0px; }
+.outline-content strong { font-weight: 400; }
+.outline-expander { width: 1rem; height: 1.42857rem; position: relative; display: table-cell; vertical-align: middle; cursor: pointer; padding-left: 4px; }
+.outline-expander::before { content: ""; position: relative; font-family: Ionicons; display: inline-block; font-size: 8px; vertical-align: middle; }
+.outline-item { padding-top: 3px; padding-bottom: 3px; cursor: pointer; }
+.outline-expander:hover::before { content: ""; }
+.outline-h1 > .outline-item { padding-left: 0px; }
+.outline-h2 > .outline-item { padding-left: 1em; }
+.outline-h3 > .outline-item { padding-left: 2em; }
+.outline-h4 > .outline-item { padding-left: 3em; }
+.outline-h5 > .outline-item { padding-left: 4em; }
+.outline-h6 > .outline-item { padding-left: 5em; }
+.outline-label { cursor: pointer; display: table-cell; vertical-align: middle; text-decoration: none; color: inherit; }
+.outline-label:hover { text-decoration: underline; }
+.outline-item:hover { border-color: rgb(245, 245, 245); background-color: var(--item-hover-bg-color); }
+.outline-item:hover { margin-left: -28px; margin-right: -28px; border-left: 28px solid transparent; border-right: 28px solid transparent; }
+.outline-item-single .outline-expander::before, .outline-item-single .outline-expander:hover::before { display: none; }
+.outline-item-open > .outline-item > .outline-expander::before { content: ""; }
+.outline-children { display: none; }
+.info-panel-tab-wrapper { display: none; }
+.outline-item-open > .outline-children { display: block; }
+.typora-export .outline-item { padding-top: 1px; padding-bottom: 1px; }
+.typora-export .outline-item:hover { margin-right: -8px; border-right: 8px solid transparent; }
+.typora-export .outline-expander::before { content: "+"; font-family: inherit; top: -1px; }
+.typora-export .outline-expander:hover::before, .typora-export .outline-item-open > .outline-item > .outline-expander::before { content: "−"; }
+.typora-export-collapse-outline .outline-children { display: none; }
+.typora-export-collapse-outline .outline-item-open > .outline-children, .typora-export-no-collapse-outline .outline-children { display: block; }
+.typora-export-no-collapse-outline .outline-expander::before { content: "" !important; }
+.typora-export-show-outline .outline-item-active > .outline-item .outline-label { font-weight: 700; }
+.md-inline-math-container mjx-container { zoom: 0.95; }
+
+
+:root {
+    --side-bar-bg-color: #fafafa;
+    --control-text-color: #777;
+}
+
+@include-when-export url(https://fonts.loli.net/css?family=Open+Sans:400italic,700italic,700,400&subset=latin,latin-ext);
+
+/* open-sans-regular - latin-ext_latin */
+  /* open-sans-italic - latin-ext_latin */
+    /* open-sans-700 - latin-ext_latin */
+    /* open-sans-700italic - latin-ext_latin */
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: "Open Sans","Clear Sans", "Helvetica Neue", Helvetica, Arial, 'Segoe UI Emoji', sans-serif;
+    color: rgb(51, 51, 51);
+    line-height: 1.6;
+}
+
+#write {
+    max-width: 860px;
+  	margin: 0 auto;
+  	padding: 30px;
+    padding-bottom: 100px;
+}
+
+@media only screen and (min-width: 1400px) {
+	#write {
+		max-width: 1024px;
+	}
+}
+
+@media only screen and (min-width: 1800px) {
+	#write {
+		max-width: 1200px;
+	}
+}
+
+#write > ul:first-child,
+#write > ol:first-child{
+    margin-top: 30px;
+}
+
+a {
+    color: #4183C4;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    position: relative;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    line-height: 1.4;
+    cursor: text;
+}
+h1:hover a.anchor,
+h2:hover a.anchor,
+h3:hover a.anchor,
+h4:hover a.anchor,
+h5:hover a.anchor,
+h6:hover a.anchor {
+    text-decoration: none;
+}
+h1 tt,
+h1 code {
+    font-size: inherit;
+}
+h2 tt,
+h2 code {
+    font-size: inherit;
+}
+h3 tt,
+h3 code {
+    font-size: inherit;
+}
+h4 tt,
+h4 code {
+    font-size: inherit;
+}
+h5 tt,
+h5 code {
+    font-size: inherit;
+}
+h6 tt,
+h6 code {
+    font-size: inherit;
+}
+h1 {
+    font-size: 2.25em;
+    line-height: 1.2;
+    border-bottom: 1px solid #eee;
+}
+h2 {
+    font-size: 1.75em;
+    line-height: 1.225;
+    border-bottom: 1px solid #eee;
+}
+
+/*@media print {
+    .typora-export h1,
+    .typora-export h2 {
+        border-bottom: none;
+        padding-bottom: initial;
+    }
+
+    .typora-export h1::after,
+    .typora-export h2::after {
+        content: "";
+        display: block;
+        height: 100px;
+        margin-top: -96px;
+        border-top: 1px solid #eee;
+    }
+}*/
+
+h3 {
+    font-size: 1.5em;
+    line-height: 1.43;
+}
+h4 {
+    font-size: 1.25em;
+}
+h5 {
+    font-size: 1em;
+}
+h6 {
+   font-size: 1em;
+    color: #777;
+}
+p,
+blockquote,
+ul,
+ol,
+dl,
+table{
+    margin: 0.8em 0;
+}
+li>ol,
+li>ul {
+    margin: 0 0;
+}
+hr {
+    height: 2px;
+    padding: 0;
+    margin: 16px 0;
+    background-color: #e7e7e7;
+    border: 0 none;
+    overflow: hidden;
+    box-sizing: content-box;
+}
+
+li p.first {
+    display: inline-block;
+}
+ul,
+ol {
+    padding-left: 30px;
+}
+ul:first-child,
+ol:first-child {
+    margin-top: 0;
+}
+ul:last-child,
+ol:last-child {
+    margin-bottom: 0;
+}
+blockquote {
+    border-left: 4px solid #dfe2e5;
+    padding: 0 15px;
+    color: #777777;
+}
+blockquote blockquote {
+    padding-right: 0;
+}
+table {
+    padding: 0;
+    word-break: initial;
+}
+table tr {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 0;
+}
+table tr:nth-child(2n),
+thead {
+    background-color: #f8f8f8;
+}
+table th {
+    font-weight: bold;
+    border: 1px solid #dfe2e5;
+    border-bottom: 0;
+    margin: 0;
+    padding: 6px 13px;
+}
+table td {
+    border: 1px solid #dfe2e5;
+    margin: 0;
+    padding: 6px 13px;
+}
+table th:first-child,
+table td:first-child {
+    margin-top: 0;
+}
+table th:last-child,
+table td:last-child {
+    margin-bottom: 0;
+}
+
+.CodeMirror-lines {
+    padding-left: 4px;
+}
+
+.code-tooltip {
+    box-shadow: 0 1px 1px 0 rgba(0,28,36,.3);
+    border-top: 1px solid #eef2f2;
+}
+
+.md-fences,
+code,
+tt {
+    border: 1px solid #e7eaed;
+    background-color: #f8f8f8;
+    border-radius: 3px;
+    padding: 0;
+    padding: 2px 4px 0px 4px;
+    font-size: 0.9em;
+}
+
+code {
+    background-color: #f3f4f4;
+    padding: 0 2px 0 2px;
+}
+
+.md-fences {
+    margin-bottom: 15px;
+    margin-top: 15px;
+    padding-top: 8px;
+    padding-bottom: 6px;
+}
+
+
+.md-task-list-item > input {
+  margin-left: -1.3em;
+}
+
+@media print {
+    html {
+        font-size: 13px;
+    }
+    pre {
+        page-break-inside: avoid;
+        word-wrap: break-word;
+    }
+}
+
+.md-fences {
+	background-color: #f8f8f8;
+}
+#write pre.md-meta-block {
+	padding: 1rem;
+    font-size: 85%;
+    line-height: 1.45;
+    background-color: #f7f7f7;
+    border: 0;
+    border-radius: 3px;
+    color: #777777;
+    margin-top: 0 !important;
+}
+
+.mathjax-block>.code-tooltip {
+	bottom: .375rem;
+}
+
+.md-mathjax-midline {
+    background: #fafafa;
+}
+
+#write>h3.md-focus:before{
+	left: -1.5625rem;
+	top: .375rem;
+}
+#write>h4.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h5.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+#write>h6.md-focus:before{
+	left: -1.5625rem;
+	top: .285714286rem;
+}
+.md-image>.md-meta {
+    /*border: 1px solid #ddd;*/
+    border-radius: 3px;
+    padding: 2px 0px 0px 4px;
+    font-size: 0.9em;
+    color: inherit;
+}
+
+.md-tag {
+    color: #a7a7a7;
+    opacity: 1;
+}
+
+.md-toc { 
+    margin-top:20px;
+    padding-bottom:20px;
+}
+
+.sidebar-tabs {
+    border-bottom: none;
+}
+
+#typora-quick-open {
+    border: 1px solid #ddd;
+    background-color: #f8f8f8;
+}
+
+#typora-quick-open-item {
+    background-color: #FAFAFA;
+    border-color: #FEFEFE #e5e5e5 #e5e5e5 #eee;
+    border-style: solid;
+    border-width: 1px;
+}
+
+/** focus mode */
+.on-focus-mode blockquote {
+    border-left-color: rgba(85, 85, 85, 0.12);
+}
+
+header, .context-menu, .megamenu-content, footer{
+    font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+.file-node-content:hover .file-node-icon,
+.file-node-content:hover .file-node-open-state{
+    visibility: visible;
+}
+
+.mac-seamless-mode #typora-sidebar {
+    background-color: #fafafa;
+    background-color: var(--side-bar-bg-color);
+}
+
+.md-lang {
+    color: #b4654d;
+}
+
+/*.html-for-mac {
+    --item-hover-bg-color: #E6F0FE;
+}*/
+
+#md-notification .btn {
+    border: 0;
+}
+
+.dropdown-menu .divider {
+    border-color: #e5e5e5;
+    opacity: 0.4;
+}
+
+.ty-preferences .window-content {
+    background-color: #fafafa;
+}
+
+.ty-preferences .nav-group-item.active {
+    color: white;
+    background: #999;
+}
+
+.menu-item-container a.menu-style-btn {
+    background-color: #f5f8fa;
+    background-image: linear-gradient( 180deg , hsla(0, 0%, 100%, 0.8), hsla(0, 0%, 100%, 0)); 
+}
+
+
+
+</style><title>共识与底线：一个学者的游走与沉思</title>
+</head>
+<body class='typora-export os-windows'><div class='typora-export-content'>
+<div id='write'  class=''><p>&nbsp;</p><p><span>秦晖</span></p><p><strong><span>00 我到，我见，我思：产生一种同意或反驳的讨论欲望</span></strong></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/7d7c8de1-5601-4751-affc-3229cfde10c9.mp3" type="audio/mpeg">
+</audio><p><span>01 世道与心路：从社会变迁看思想转型｜儒家溯源与周秦之变</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/0a29878a-2d6e-4f61-8f58-6f09ad411037.mp3" type="audio/mpeg">
+</audio><p><span>02 小共同体本位的人，可以自由联合｜儒家VS法家</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/2b460b85-db7f-4ae1-a111-1732d586568d.mp3" type="audio/mpeg">
+</audio><p><span>03 朱熹骂科举，为何他的著作反而成了题库？｜王道与霸道</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/d1de9de0-d851-4b68-b99e-7bf5fbfabfec.mp3" type="audio/mpeg">
+</audio><p><span>04 以利天下为由，拔你的“一毛”合理吗？｜杨墨之争</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/ace89773-d490-45d0-a99a-bb333122fd47.mp3" type="audio/mpeg">
+</audio><p><span>05 王子犯法与庶民同罪，就是正义吗？｜法家的伪恶</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/0d55853e-4a99-4d14-aebc-23f528043e90.mp3" type="audio/mpeg">
+</audio><p><span>06 “三纲”，原来并不是儒家的主张？｜“大利灭亲”和“利出一孔”</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/13945373-d767-47ef-859d-9ad455486144.mp3" type="audio/mpeg">
+</audio><p><span>07 道家能上位，竟然是因为顺从了秦制？｜汉承秦制</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/5cb63e61-a65d-49ba-9557-f2a505c409a6.mp3" type="audio/mpeg">
+</audio><p><span>08 “礼”，如何成为中央集权的工具？｜ 道、儒的法家化</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/e6af2220-526b-47e4-aa16-67ff3a8096eb.mp3" type="audio/mpeg">
+</audio><p><span>09 科举制度的设计，契合的是法家的理念？｜变儒为吏</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/c63fd699-c3b3-40fe-9c04-9de6392a5ce6.mp3" type="audio/mpeg">
+</audio><p><span>10 器物-制度-思想的“三段论”为何遭遇挑战？｜近代的西化运动</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/a087a1ee-b347-46e9-9418-60a3c6c491af.mp3" type="audio/mpeg">
+</audio><p><span>11 不是文化不能接受，而是既得利益不能接受｜推崇西体的清朝使臣</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/4c5da6d6-b782-4377-b4f6-356092b7737c.mp3" type="audio/mpeg">
+</audio><p><span>12 如果国家制度是欺负百姓的，那富强还有意义吗？｜谭嗣同与清末启蒙</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/867849ba-3129-4d33-8c9c-ca55d789caad.mp3" type="audio/mpeg">
+</audio><p><span>13 华盛顿会议中，美国是争权夺利还是主张公理？｜公理与强权</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/e16d0723-1720-459d-8ea1-b6fcebf0f4b7.mp3" type="audio/mpeg">
+</audio><p><span>14 “五四”最重要的不是民主科学，而是自由？｜启蒙的变调</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/b5787197-66c3-4a27-a0b3-d9748bcb40c5.mp3" type="audio/mpeg">
+</audio><p><span>15 新文化运动反儒，是借鉴了日本的军国主义？｜以日为师</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/3c3b37c1-f5c3-4470-af31-e4d52be7508e.mp3" type="audio/mpeg">
+</audio><p><span>16 学习一个国家的思想，并不等于亲近该国｜“大独”与“大群”</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/9e8f036c-c972-4604-bb3d-0908e48efd64.mp3" type="audio/mpeg">
+</audio><p><span>17 “只知有家，不知有国”的原因到底是什么？｜礼法之争</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/734ee3b8-f94e-4711-9cf8-7446fe793711.mp3" type="audio/mpeg">
+</audio><p><span>18 为什么对家族可以讲自由，对民族却不能讲自由？｜脱儒入法</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/8de1fce0-0d32-4d89-a9aa-96e3899a668f.mp3" type="audio/mpeg">
+</audio><p><span>19 “娜拉”面临的困境，只是社会经济的不平等吗？｜以俄为师</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/f6f46cca-a341-4aa1-82ab-614444b2185c.mp3" type="audio/mpeg">
+</audio><p><span>20 现代化是己域的自由，和群域的民主｜自我反思</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/068febfb-f711-4b9f-a7e1-ec76091bf3be.mp3" type="audio/mpeg">
+</audio><p><span>21 埃及，不只是古埃及</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/b76e8e89-27f3-4bde-91bf-8fead9259914.mp3" type="audio/mpeg">
+</audio><p><span>22 是什么孕育了古老的埃及文明？｜古埃及简史（上）</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/233af07d-7a67-4833-84d9-fc52a75c9d3a.mp3" type="audio/mpeg">
+</audio><p><span>23 金字塔，原来不是奴隶建造的？｜古埃及简史（下）</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/04f7c8e8-3571-4c96-b43a-9ed548cefd60.mp3" type="audio/mpeg">
+</audio><p><span>24 是生存威胁还是福泽后代？｜尼罗河的开发与国际争端</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/faaa4b6d-8edc-4c26-a2e9-4f64b5267009.mp3" type="audio/mpeg">
+</audio><p><span>25 埃及人如何利用沙漠？｜阿斯旺的水利和托斯卡新绿洲</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/bf8e0385-e4ff-43f7-b08a-84bc92ac09a0.mp3" type="audio/mpeg">
+</audio><p><span>26 从纳赛尔主义到萨达特和平｜埃及经济转型和阿拉伯之春</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/1b7ccada-4b35-49cb-91c8-4e5f28b5e693.mp3" type="audio/mpeg">
+</audio><p><span>27 阿拉伯民族主义是西方培养的？｜巴以问题Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/ac54af8b-ec24-4e5d-9622-f4632f717357.mp3" type="audio/mpeg">
+</audio><p><span>28 以色列战前只拥有6%的土地，这个说法有什么问题？｜巴以问题Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/a3755cdd-935f-4174-b98a-c283c2f30636.mp3" type="audio/mpeg">
+</audio><p><span>29 冷战如何影响苏联态度和中东局势？｜巴以问题 Ⅲ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/d7e264bf-38af-4a72-8f78-46ac302f61f2.mp3" type="audio/mpeg">
+</audio><p><span>30 以色列“以土地换和平”的策略，奏效了吗？｜巴以问题 IV</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/c254164f-42ce-4922-91e6-19bf3c6a3791.mp3" type="audio/mpeg">
+</audio><p><span>31 联合国资金为何流入哈马斯？阿拉伯裔以色列人是否受歧视？｜再论巴以Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/674b580c-6e4f-4414-96f2-c57d085b84d7.mp3" type="audio/mpeg">
+</audio><p><span>32 “被占领土”是谁的领土？谁在支持“181号决议”？｜再论巴以Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/83502927-0fdf-4ddd-9099-f85d6819dd84.mp3" type="audio/mpeg">
+</audio><p><span>33 百万阿拉伯人为何出走？谁该对战争难民负责？｜再论巴以Ⅲ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/da5dbe27-eedc-4757-9524-6de948f94c10.mp3" type="audio/mpeg">
+</audio><p><span>34 巴以双方的极端分子互为因果？从阿以战争到苏联立场反转｜新论巴以</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/9728b09a-8ebc-4efd-acf2-4d0f53dada17.mp3" type="audio/mpeg">
+</audio><p><span>35 英国，不像我们想象得那么简单</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/124c38e9-e743-4b3a-a2e5-79de3957d19d.mp3" type="audio/mpeg">
+</audio><p><span>36 英国最先走向现代化，是偶然还是必然？｜英国特殊论</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/e0d1cc36-8ffa-46fc-ad9d-75ea72870a2d.mp3" type="audio/mpeg">
+</audio><p><span>37 谁赢得了英国三大党的支持？｜英国秩序与政党Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/52a8e0e7-d615-45a4-97de-58ba528ba75d.mp3" type="audio/mpeg">
+</audio><p><span>38 选民投票依据不再是纲领差异，而是颜值？｜英国秩序与政党Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/837ffefd-8112-447c-ae41-36a26336b001.mp3" type="audio/mpeg">
+</audio><p><span>39 罗马人为何要建哈德良长城？｜基建历史</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/79d656f8-002f-4688-9fca-bcdfe7a7a07c.mp3" type="audio/mpeg">
+</audio><p><span>40 英国的幸运：在皇权与领主权涨落中，市民有了发展空隙？</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/d7681b92-3230-4458-a1a2-8e36fa58673c.mp3" type="audio/mpeg">
+</audio><p><span>41 从约克古城到新伦敦：英国的经济转型｜罗马时代建筑</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/564f378d-a93d-44d5-af29-e24bb8de8e1e.mp3" type="audio/mpeg">
+</audio><p><span>42 曾世界第一的尖顶消失了？｜林肯大教堂及林肯郡工业</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/76c1fd67-555f-4036-b5e0-df9cbea1a18c.mp3" type="audio/mpeg">
+</audio><p><span>43 平庸是一种恶吗？｜论自由与文化决定论</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/09c95e7f-3661-491a-9429-5cc2d66e6349.mp3" type="audio/mpeg">
+</audio><p><span>44 水煮猪板油，是全世界最好吃的菜？｜英国风电与农业</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/0c02e8ee-37e8-44ac-895e-675a3c3aa72d.mp3" type="audio/mpeg">
+</audio><p><span>45 十八九世纪的英国因何站立世界文明之巅？西方人才流失与英国工业</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/541f61c9-ce17-44ce-a33e-5897f9bd4f93.mp3" type="audio/mpeg">
+</audio><p><span>46 爱尔兰大饥荒是天灾吗？前现代英国的人权、工业化、殖民辨析Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/72200bab-33bb-49a3-a049-2b69368b7cb5.mp3" type="audio/mpeg">
+</audio><p><span>47 英国的贸易是殖民地贸易？前现代英国的人权、工业化、殖民辨析Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/94909205-fa3a-4f46-9256-6fb0ee097571.mp3" type="audio/mpeg">
+</audio><p><span>48 市民与王权如何共抗领主？｜民族国家和非殖民化的正义标准</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/76a64f1a-8ff9-41e9-b8f6-bb67425b4bd9.mp3" type="audio/mpeg">
+</audio><p><span>49 如何看待英国对印度的殖民？｜帝国遗产与民族建构</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/417ccf20-b9fc-4c16-b945-2ea16f4a7734.mp3" type="audio/mpeg">
+</audio><p><span>50 谁的土地？谁的自由？｜圈地运动与私有制Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/658f254f-06b6-4475-b536-85c76acce938.mp3" type="audio/mpeg">
+</audio><p><span>51 “真正的自由私有者”的诞生？｜圈地运动与私有制Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/ef5e9b6f-6031-4e5c-b784-8bb31f3b78bd.mp3" type="audio/mpeg">
+</audio><p><span>52 凯特起义为何在十六世纪英国爆发？丨凯特起义</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/9fc3b6ad-2d08-4368-9723-1e23d508b47e.mp3" type="audio/mpeg">
+</audio><p><span>53 “没有贫民窟”能实现吗？霍华德的花园城市</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/67b57a18-f1a7-4eb2-a290-f992646440eb.mp3" type="audio/mpeg">
+</audio><p><span>54 家庭农场为何能战胜大型雇工农场？合作制传统</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/66bf3c92-7d8d-4f0f-a544-edeebd840910.mp3" type="audio/mpeg">
+</audio><p><span>55 “想来就来，想走就走”，真正的福利收容制度？新旧济贫法</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/7af3a190-eedf-4dd1-b90f-468548c87c10.mp3" type="audio/mpeg">
+</audio><p><span>56 身份政治在宪政时代：北爱尔兰问题为何持续了30年？</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/6fccde59-cd0c-417f-b63f-d7332548f018.mp3" type="audio/mpeg">
+</audio><p><span>57 少数服从多数为何失效？丨北爱尔兰问题与身份争议Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/31272e91-56ed-4ead-b05f-734e02da6e99.mp3" type="audio/mpeg">
+</audio><p><span>58 北爱冲突与美国南北战争：都源自“身份”？北爱尔兰问题与身份争议Ⅲ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/43aab498-b71c-4db0-88d2-682c394e5b51.mp3" type="audio/mpeg">
+</audio><p><span>59 什么才算是“国家”？从印第安保留地到苏格兰认同</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/ecf9c9f9-cd09-46dd-91dd-5cf11cd79d03.mp3" type="audio/mpeg">
+</audio><p><span>60 怎么走出奴役状态？从哈耶克到大宪章</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/dab505ac-e244-4876-82a9-41bb8a69880c.mp3" type="audio/mpeg">
+</audio><p><span>61 英俄争夺百年，阿富汗从未被征服吗？谈阿富汗Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/aa45c930-8bc9-4758-b8fa-3e225243ed09.mp3" type="audio/mpeg">
+</audio><p><span>62 军阀、塔利班与帝国：阿富汗为何走不向现代？谈阿富汗Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/1562ddb8-5b09-4a59-a6ca-91f582e1104b.mp3" type="audio/mpeg">
+</audio><p><span>63 问答：什么是空想社会主义？“理性自利”与乌托邦理想</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/9787f67e-5fa0-4a98-90f7-2acd26642aa0.mp3" type="audio/mpeg">
+</audio><p><span>64 如何了解冲绳？从琉球王国到冲绳县丨琉球简史Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/3d4f9faa-ad42-42c0-9306-bb6aa55961b7.mp3" type="audio/mpeg">
+</audio><p><span>65 美军基地、本土意识与经济发展，冲绳面临着什么？琉球简史Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/ead8fc20-d57e-4e4a-a108-ce98875a838f.mp3" type="audio/mpeg">
+</audio><p><span>66 冲绳的山城与战火：首里城为何经历五次损毁？冲绳岛战役Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/65a38af6-f3ce-48f7-af4b-ff044bebde8b.mp3" type="audio/mpeg">
+</audio><p><span>67 既是古迹，也是战场：浦添城与钢锯岭丨冲绳岛战役Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/11387fbd-ea4f-4852-b675-5a5bb9fb9a37.mp3" type="audio/mpeg">
+</audio><p><span>68 摩文仁悬崖：战争末路为何让众人赴死？丨冲绳岛战役Ⅲ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/5f82ebef-1523-43dd-b50d-cd1510915ed1.mp3" type="audio/mpeg">
+</audio><p><span>69 谁在乎人命？国家间的战争选择丨太平洋战争Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/d24a4ef6-e7a5-4bdc-bd93-46aaae419dad.mp3" type="audio/mpeg">
+</audio><p><span>70 太平洋战争在东亚，有它自己发生的逻辑？太平洋战争Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/443d71e1-90a1-4e1c-9929-f1e897301613.mp3" type="audio/mpeg">
+</audio><p><span>71 大东亚主义是导致战争的主要因素？太平洋战争Ⅲ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/65ad812c-da2d-4367-ad01-27e5dd23bc46.mp3" type="audio/mpeg">
+</audio><p><span>72 四国的“四国”为何千年未变？丨四国的历史与地理</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/a43e644f-75ca-4536-9c13-6978323d99fe.mp3" type="audio/mpeg">
+</audio><p><span>73 濑户内海出“海贼”？四国中世纪城堡</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/1a6de5dd-0edc-491c-b1c3-af885f88ac68.mp3" type="audio/mpeg">
+</audio><p><span>74 新干线计划会如何影响四国？四国地形与经济</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/31fc50e4-4d2e-482b-8636-488d01a8f322.mp3" type="audio/mpeg">
+</audio><p><span>75 遣唐使的真正使命是什么？政治外交与宗教Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/2d1acf3a-3acd-4867-a476-92b45b1bbba6.mp3" type="audio/mpeg">
+</audio><p><span>76 神道与佛教，谁影响了日本？政治外交与宗教Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/3c5fa0da-50e2-4afe-a1a8-2e5c1037d117.mp3" type="audio/mpeg">
+</audio><p><span>77 坂本龙马与土佐：为何改变日本？幕末土佐藩士和明治维新</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/b3988068-1d1e-44ce-8f38-4b25ba3ca85d.mp3" type="audio/mpeg">
+</audio><p><span>78 问答：明治维新的未完成是什么？通往自由的道路可被照搬吗？</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/88107d35-1b10-42cd-a545-74f27441356a.mp3" type="audio/mpeg">
+</audio><p><span>79 自由交易为什么仍会不公平？劳资博弈与短缺要素</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/18d913b7-16ef-4b1e-bf8a-178b6e99df70.mp3" type="audio/mpeg">
+</audio><p><span>80 劳动的鱼比养尊处优的鱼好吃？岬角与黑潮（答问：转移支付的困境）</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/cb2ae0a6-4868-4f33-8229-36b8177b5346.mp3" type="audio/mpeg">
+</audio><p><span>81 边缘如何成为中心？爱媛在日本与东亚体系中的位置</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/56046d3e-a583-49f0-9542-bcd4650489b9.mp3" type="audio/mpeg">
+</audio><p><span>82 一片被包围的海，如何养出几百年海贼？倭寇海贼史Ⅰ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/43657fab-4bd9-482c-a203-c8824225f9f4.mp3" type="audio/mpeg">
+</audio><p><span>83 倭寇是敌人，还是被逼上船的人？倭寇海贼史Ⅱ</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/099fd473-8f21-4ee7-a83a-86b4ab95f2e8.mp3" type="audio/mpeg">
+</audio><p><span>84 日本工业化一定靠财阀吗？住友集团、别子铜矿到新居滨</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/5a3dcaf3-dd28-464b-b7cf-ed56275addca.mp3" type="audio/mpeg">
+</audio><p><span>85 问答：日本的金属储量与进口情况？“经络”如何存在？</span></p><audio controls="">
+  <source src="http://cdn5.vistopia.com.cn/f8732716-6446-4cf9-8292-5777464186f8.mp3" type="audio/mpeg">
+</audio></div></div>
+</body>
+</html>
